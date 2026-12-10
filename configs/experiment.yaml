@@ -1,0 +1,27 @@
+schema_version: 1
+dataset:
+  model_name: UNetMobV2_V1
+  target_per_request_class: 80
+  sample_seed: 20261208
+classification:
+  default_solar_elevation_threshold_deg: 30.0
+  threshold_candidates_deg: [25.0, 30.0, 35.0, 40.0, 45.0]
+  minimum_illumination_share: 0.15
+  water_occurrence_threshold: 0.50
+  water_scene_fraction: 0.80
+  coast_scene_min_fraction: 0.20
+  bare_scene_fraction: 0.50
+benchmark:
+  warmup_runs: 20
+  measured_runs: 200
+  batch_sizes: [1, 2, 4, 8]
+simulation:
+  random_repetitions: 30
+  warmup_seconds: 300
+  measurement_seconds: 1800
+  event_resolution_seconds: 1
+  control_period_seconds: 30
+  prediction_horizon_seconds: 180
+  beam_width: 8
+  max_actions_per_period: 2
+  minimum_residence_seconds: 120

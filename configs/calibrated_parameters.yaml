@@ -1,0 +1,34 @@
+schema_version: 1
+status: frozen_before_formal_ablation_and_comparison
+dataset:
+  repository: csaybar/CloudSEN12-high
+  revision: d97728dd61858a21c7d6bc61385687d328433cba
+  split: val
+  manifest: data/processed/cloudsen12_val_manifest.csv
+  illumination_threshold_deg: 40
+  selected_samples: 211
+  class_counts:
+    low_sun__coast: 6
+    low_sun__desert: 16
+    low_sun__other_land: 40
+    low_sun__water: 19
+    regular__coast: 14
+    regular__desert: 40
+    regular__other_land: 40
+    regular__water: 36
+profiles:
+  capacity: artifacts/p1/capacity_cloudsen12.json
+  lifecycle: artifacts/p2/lifecycle_mapped.json
+  links: artifacts/p3/summary.json
+  transfer_events: artifacts/p3/transfer_events.jsonl
+  proxy_calibration: artifacts/p4/calibration.json
+link_scenarios:
+  bandwidth_mbps: [20, 50, 100, 200]
+  propagation_ms: [5, 20, 50, 100]
+  outage_seconds: [0, 10, 30]
+statistics:
+  formal_repetitions: 30
+  paired_seeds: true
+experiment_barrier:
+  formal_ablation: authorized_by_user_2026-12-10
+  academic_comparison: wait_for_user_instruction

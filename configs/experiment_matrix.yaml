@@ -1,0 +1,201 @@
+schema_version: 1
+plan_version: "2026-12-09"
+
+matrix_policy:
+  full_cartesian_product: false
+  default_design: paired_one_factor_at_a_time
+  core_confirmatory: [S1_load, S2_class_probability, S4_ablation, D1_mismatch, D3_ablation, C1_static_dynamic_factorial, C2_executor_simulator_validation]
+  extended_robustness: [S3_resource_network, S5_solver_sensitivity, D2_prediction_and_transition_cost, D4_online_efficiency, C3_scaling]
+  allowed_interactions:
+    - [initial_layout, slow_reconfiguration]
+    - [prediction_error_fraction, warmup_multiplier]
+    - [prediction_error_fraction, migration_bandwidth_multiplier]
+
+evidence_labels:
+  measured: [host_cpu, s4_rtx_a6000]
+  mapped: [s1_rk3588, s2_ryzen_ai_9, s3_jetson_orin_nx]
+  simulated: [queues, links, orbit_visibility, power_trace, storage]
+
+request_classes:
+  - regular_water
+  - regular_coast
+  - regular_desert
+  - regular_other_land
+  - low_sun_water
+  - low_sun_coast
+  - low_sun_desert
+  - low_sun_other_land
+
+static_methods:
+  full: pa_mip
+  academic_baselines:
+    - modpg_2020
+    - gaha_2020
+    - qrp_leo_adapted_2022
+  auxiliary_references:
+    - random_feasible
+  small_scale_reference: exact_mip
+  shared_dispatcher: min_predicted_completion_time
+
+static_ablations:
+  - id: pa_mip
+    change: none
+  - id: pa_mip_without_pa
+    change: disable_probability_dependency_and_soft_affinity_guidance_only
+    invariant: preserve_true_source_joint_probabilities_in_demand_and_evaluation
+  - id: pa_mip_without_ar
+    change: freeze_service_replica_counts
+    invariant: preserve_placement_search_and_report_infeasible_runs
+  - id: pa_mip_without_alns
+    change: return_constructive_initial_solution
+    invariant: preserve_probability_guidance_and_adaptive_replica_construction
+
+dynamic_methods:
+  - full_two_scale
+  - sc_lg_2022
+  - dyna_q_pmm_2020
+  - sadp_chain_adapted_2024
+
+dynamic_auxiliary_references:
+  - hold_fast_dispatch
+  - reactive_threshold
+
+dynamic_ablations:
+  - id: full
+    change: none
+  - id: without_prediction
+    change: disable_orbit_business_joint_forecast
+    invariant: use_current_and_recent_observations_without_future_truth
+  - id: without_cost
+    change: omit_transition_cost_from_planner_objective_only
+    invariant: execute_and_measure_full_warmup_transfer_and_drain_overhead
+  - id: without_incremental_repair
+    change: disable_deficit_guided_incremental_candidate_ordering
+    invariant: preserve_action_space_candidate_budget_and_evaluator
+
+experiments:
+  preflight:
+    - id: P0_request_path_correctness
+      paths: all_eight
+      cross_process_reference: [A, C, E, H]
+      outputs: [branch_record, stage_io_hash, transfer_bytes, event_log]
+    - id: P1_steady_state_profile
+      concurrency: [1, 2, 4, 8, 16]
+      instances: [1, 2, 4]
+      utilization_points: [0.60, 0.70, 0.80]
+    - id: P2_lifecycle_and_power
+      cache: [cold, warm]
+      backlog_requests: [0, 5, 20, 50]
+    - id: P3_link_and_log_validation
+      bandwidth_mbps: [20, 50, 100, 200]
+      propagation_ms: [5, 20, 50, 100]
+      outage_seconds: [0, 10, 30]
+    - id: P4_proxy_calibration
+      validation_split: independent_trace
+
+  static:
+    - id: S1_load
+      factors:
+        capacity_fraction: [0.20, 0.40, 0.60, 0.80, 0.95, 1.10]
+        source_pattern: [uniform, single_hotspot, dual_hotspot]
+    - id: S2_class_probability
+      factors:
+        distribution:
+          - balanced
+          - one_surface_dominant
+          - illumination_surface_correlated
+          - source_heterogeneous
+          - same_global_different_sources
+    - id: S3_resource_network
+      factors:
+        compute_multiplier: [0.70, 1.00, 1.30]
+        bandwidth_mbps: [20, 50, 100, 200]
+        topology: [fixed_full, fixed_sparse, walker_time_varying]
+    - id: S4_ablation
+      variants_ref: static_ablations
+    - id: S5_solver_sensitivity
+      factors:
+        candidate_paths: [2, 4, 8, 16]
+        flow_step: [0.01, 0.025, 0.05, 0.10]
+        search_budget_seconds: [1, 5, 20, 60]
+        destroy_fraction: [0.10, 0.20, 0.35, 0.50]
+
+  dynamic:
+    - id: D1_mismatch
+      scenarios:
+        - class_hotspot_shift
+        - source_hotspot_shift
+        - short_burst
+        - sustained_growth
+        - partial_link_outage
+        - low_power_or_storage
+        - combined_stress
+    - id: D2_prediction_and_transition_cost
+      factors:
+        prediction_error_fraction: [0.00, 0.10, 0.20, 0.40]
+        prediction_error_type: [zero_mean, biased]
+        cache: [cold, warm]
+        warmup_multiplier: [0.50, 1.00, 2.00]
+        migration_bandwidth_multiplier: [0.50, 1.00, 2.00]
+    - id: D3_ablation
+      variants_ref: dynamic_ablations
+    - id: D4_online_efficiency
+      factors:
+        horizon_seconds: [60, 180, 300, 600]
+        beam_width: [2, 4, 8, 16]
+        control_period_seconds: [10, 30, 60]
+        max_actions_per_period: [1, 2, 4]
+
+  comprehensive:
+    - id: C1_static_dynamic_factorial
+      initial_layout: [pa_mip, best_static_baseline]
+      slow_reconfiguration: [off, on]
+    - id: C2_executor_simulator_validation
+      execution_evidence: host_cpu_and_s4_a6000
+      mapped_node_sensitivity: [low, nominal, high]
+    - id: C3_scaling
+      node_count: [4, 8, 12, 16]
+      resource_scaling: [fixed_per_node, fixed_total]
+
+metrics:
+  request:
+    - end_to_end_mean_ms
+    - end_to_end_p95_ms
+    - queue_mean_ms
+    - queue_p95_ms
+    - completion_rate
+    - rejected_requests
+    - terminal_backlog
+  deployment:
+    - instance_count
+    - cross_node_bytes
+    - link_utilization
+    - reconfiguration_count
+    - wasted_action_fraction
+    - constraint_violations
+  solver:
+    - first_feasible_seconds
+    - final_solution_seconds
+    - timeout_fraction
+    - feasible_fraction
+    - objective_trace
+    - optimality_gap_when_available
+  validation:
+    - stage_time_mae_ms
+    - end_to_end_relative_error
+    - backlog_curve_error
+
+statistics:
+  paired_seeds: true
+  repetitions: 30
+  confidence_interval: bootstrap_95
+  significance_test: paired_with_multiple_comparison_correction
+  always_report_with_latency: [completion_rate, rejected_requests, terminal_backlog]
+
+artifacts_per_run:
+  - resolved_config.yaml
+  - provenance.json
+  - request_events.parquet
+  - instance_events.parquet
+  - solver_trace.parquet
+  - metrics.json

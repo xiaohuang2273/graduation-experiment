@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "exp-sim"
+version = "0.1.0"
+description = "CloudSEN12 heterogeneous multi-satellite experiment simulator"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy>=1.26,<3",
+  "pyyaml>=6.0,<7",
+]
+
+[project.optional-dependencies]
+data = [
+  "huggingface-hub>=0.25,<2",
+  "pandas>=2.2,<3",
+  "rasterio>=1.3,<2",
+]
+model = [
+  "cloudsen12-models==1.0.2",
+  "matplotlib>=3.9,<4",
+  "torch>=2.4,<3",
+]
+sim = [
+  "matplotlib>=3.9,<4",
+  "scipy>=1.14,<2",
+  "simpy>=4.1,<5",
+]
+dev = [
+  "pytest>=8.3,<9",
+  "ruff>=0.8,<1",
+]
+
+[project.scripts]
+exp-sim = "exp_sim.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/exp_sim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100

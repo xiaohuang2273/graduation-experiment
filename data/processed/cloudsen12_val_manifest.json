@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "dataset": "csaybar/CloudSEN12-high",
+  "revision": "d97728dd61858a21c7d6bc61385687d328433cba",
+  "split": "val",
+  "available_samples": 535,
+  "selected_samples": 211,
+  "target_per_class": 40,
+  "threshold_deg": 40,
+  "seed": 20261208,
+  "class_counts": {
+    "low_sun__coast": 6,
+    "low_sun__desert": 16,
+    "low_sun__other_land": 40,
+    "low_sun__water": 19,
+    "regular__coast": 14,
+    "regular__desert": 40,
+    "regular__other_land": 40,
+    "regular__water": 36
+  },
+  "files": [
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/metadata.csv",
+      "bytes": 300257,
+      "sha256": "35e7afd8f5feafa6ce6b04415a3e4426ad147b5beed3f84db68839ac12d29097"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B1.dat",
+      "bytes": 280494080,
+      "sha256": "f1da1ebaf2491daea8ca27dcb56a21f0a2880d09b8f2480ede9bf146e7a54970"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B2.dat",
+      "bytes": 280494080,
+      "sha256": "50d414d6a462ca0c2715708b7242a72cfefa0d45ad7844ff7d0ddbe34036cfaa"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B3.dat",
+      "bytes": 280494080,
+      "sha256": "95b77f0952807c7e924735739f915b0afc26ddd04a45c1ba53cac50d23f6fc6f"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B4.dat",
+      "bytes": 280494080,
+      "sha256": "3803b85ba066fca0343c997acbd526d9793c47aa506e79412703570eb3af8856"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B5.dat",
+      "bytes": 280494080,
+      "sha256": "60156d03210179d86175c282b622b32321d157b8c774f020020cfc45ac305821"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B6.dat",
+      "bytes": 280494080,
+      "sha256": "bf6e86f57812fcf1a92b4d20ffce716ca460bd19b271dc3d153f7cdb173f41e0"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B7.dat",
+      "bytes": 280494080,
+      "sha256": "eec4ce2b4babe0881bbd565806e12145ae43a638e79657da8f0b306699f519b4"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B8.dat",
+      "bytes": 280494080,
+      "sha256": "0664dd6112e7271bab56940c9723fbfd62444f36a453dae04fdbad1f0ed5701f"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B8A.dat",
+      "bytes": 280494080,
+      "sha256": "05fea1f97871ffaf43e3f8dd5632eb4cd11ed8549609c91f41eaa6fefd3b3b85"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B9.dat",
+      "bytes": 280494080,
+      "sha256": "73198e4bc45b30b729d955fffb96e2a67f336b5fda27800431fb01f83210e983"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B10.dat",
+      "bytes": 280494080,
+      "sha256": "91c8943bc50a6d6cd3f690c8b2a6e49795a0070ce8ce23bce8d2952ae56c68cc"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B11.dat",
+      "bytes": 280494080,
+      "sha256": "5d7b819a357078722a06992049e72e1821aff7b6649d3d03fbe83fd43bcdb017"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/L1C_B12.dat",
+      "bytes": 280494080,
+      "sha256": "b31d05ba0b9cebfc09d86cc91b06db3b199203bb58dd6c4d8dc27a91b3cf262f"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/EXTRA_ocurrence.dat",
+      "bytes": 280494080,
+      "sha256": "170687b832c7334cfa16739a5d70bed38e2916fbaa0b4f61956727344101da91"
+    },
+    {
+      "path": "data/raw/cloudsen12_v1/pixels/val/EXTRA_lc10.dat",
+      "bytes": 280494080,
+      "sha256": "a046dc1440bcc5c3c532191ed320585dc473f18c17eebf71d49d4d03c89817b4"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+schema_version: 1
+evidence_note: >-
+  S4 GPU performance is measured. S1-S3 performance and all whole-node power
+  envelopes are mapped/scenario inputs, not physical-board measurements.
+
+node_limits:
+  S1: {cpu: 4.0, gpu: 0.0, memory_gib: 8.0}
+  S2: {cpu: 8.0, gpu: 0.0, memory_gib: 32.0}
+  S3: {cpu: 6.0, gpu: 4.0, memory_gib: 16.0}
+  S4: {cpu: 12.0, gpu: 6.0, memory_gib: 64.0}
+
+# Incremental configuration resources. Power is a declared conservative
+# scenario allocation used only for the Chapter 3 feasibility constraint.
+instance_resources:
+  A: {cpu: 0.5, gpu: 0.0, memory_gib: 0.75, power_w: 0.7}
+  B: {cpu: 0.8, gpu: 0.0, memory_gib: 0.75, power_w: 1.1}
+  C: {cpu: 1.2, gpu: 0.0, memory_gib: 0.75, power_w: 1.5}
+  H: {cpu: 0.5, gpu: 0.0, memory_gib: 0.75, power_w: 0.7}
+  cpu_detection: {cpu: 2.0, gpu: 0.0, memory_gib: 2.0, power_w: 2.5}
+  gpu_detection: {cpu: 0.5, gpu: 1.0, memory_gib: 2.0, power_w: 5.0}
+
+# Index is total concurrently configured D-G GPU instances. Ratios 1, 2 and 4
+# come from the frozen A6000 profile; 3 is linearly interpolated. Counts above 4
+# conservatively use the measured 4-instance plateau.
+gpu_shared_scaling: [0.0, 1.0, 1.3093, 1.4112, 1.5132, 1.5132, 1.5132]
+
+flow_allocator:
+  safety_utilization: 0.70
+  link_safety_utilization: 0.80
+  chunks_per_demand: 4
+  maximum_paths_per_demand: 24
+  feasibility_tolerance: 1.0e-8
+
+alns:
+  iterations: 30
+  update_period: 10
+  reaction_factor: 0.20
+  weight_floor: 0.10
+  initial_temperature_fraction: 0.05
+  minimum_temperature_ms: 0.05
+  cooling: 0.96
+  destroy_fraction: 0.25
+  repair_candidates: 10
+
+formal_ablation_budget:
+  flow_chunks_per_demand: 2
+  maximum_paths_per_demand: 12
+  paired_repetitions: 30
+  bootstrap_resamples: 2000
+
+# Fixed totals for PA-MIP w/o AR. These values are frozen before the formal run
+# and are shared by every scenario; infeasible runs remain in the results.
+fixed_replicas: {A: 2, B: 2, C: 2, D: 2, E: 2, F: 2, G: 2, H: 2}

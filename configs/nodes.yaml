@@ -1,0 +1,48 @@
+schema_version: 1
+evidence_policy:
+  measured: "在当前宿主机或 RTX A6000 上直接测量"
+  mapped: "由实测基准按显式倍率映射，不是目标设备实测"
+  scenario: "用于敏感性实验的受控输入"
+
+mapping_reference:
+  cpu: "当前宿主机 Intel Xeon Gold 6330；仅作为归一化基线"
+  gpu: "当前宿主机 RTX A6000；S4实测，S3按倍率映射"
+
+nodes:
+  S1:
+    label: "RK3588 ARM CPU"
+    role: general
+    memory_gib: 8
+    cpu_rate_multiplier: 0.35
+    cpu_rate_range: [0.25, 0.50]
+    gpu_rate_multiplier: 0.0
+    provenance: mapped
+    power_scenario_w: {low: 3, nominal: 8, high: 15}
+  S2:
+    label: "Ryzen AI 9 x86 CPU"
+    role: general
+    memory_gib: 32
+    cpu_rate_multiplier: 1.0
+    cpu_rate_range: [0.75, 1.25]
+    gpu_rate_multiplier: 0.0
+    provenance: mapped
+    power_scenario_w: {low: 12, nominal: 30, high: 55}
+  S3:
+    label: "Jetson Orin NX ARM + GPU"
+    role: intelligent
+    memory_gib: 16
+    cpu_rate_multiplier: 0.50
+    cpu_rate_range: [0.40, 0.65]
+    gpu_rate_multiplier: 0.25
+    gpu_rate_range: [0.15, 0.35]
+    provenance: mapped
+    power_scenario_w: {low: 8, nominal: 18, high: 30}
+  S4:
+    label: "x86 + RTX A6000"
+    role: intelligent
+    memory_gib: 64
+    gpu_memory_gib: 48
+    cpu_rate_multiplier: 1.0
+    gpu_rate_multiplier: 1.0
+    provenance: measured
+    power_scenario_w: {low: 70, nominal: 85, high: 110}

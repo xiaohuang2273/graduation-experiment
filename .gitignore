@@ -1,0 +1,12 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+
+# Downloaded datasets, model weights, and generated experiment artifacts.
+data/raw/
+weights/
+artifacts/
+results/
+
